@@ -18,7 +18,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Start tracking free</a>
-            <a href="{{ url_for('login') }}" class="btn-ghost">Sign in</a>
+            <button id="open-video" class="btn-ghost">See how it works</button>
         </div>
     </div>
     <div class="hero-visual">
@@ -89,4 +89,60 @@
     </div>
 </section>
 
+<!-- Video Modal -->
+<div id="video-modal" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+        <button id="close-modal" class="modal-close">&times;</button>
+        <div class="video-container">
+            <iframe
+                id="youtube-player"
+                width="560"
+                height="315"
+                src=""
+                title="Spendly Demo"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const modal = document.getElementById('video-modal');
+    const openBtn = document.getElementById('open-video');
+    const closeBtn = document.getElementById('close-modal');
+    const overlay = modal.querySelector('.modal-overlay');
+    const player = document.getElementById('youtube-player');
+
+    // Placeholder video URL
+    const videoUrl = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+
+    function openModal() {
+        player.src = videoUrl;
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+        player.src = ""; // Stop video by clearing src
+        document.body.style.overflow = '';
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', closeModal);
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+</script>
 {% endblock %}
